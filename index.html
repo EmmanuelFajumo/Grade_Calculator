@@ -50,6 +50,8 @@
             document.write('</div>')   
         document.write('</div>')
 
+
+
         function getResult(){
             
             var mathsScore = document.getElementById('mat').value;
@@ -89,11 +91,28 @@
                 Condition(bioScore, 'bioGrade');
                 Condition(freScore, 'freGrade');
             
+            
 
             
+            // function summation(){
+            //     document.getElementById('totalScore').innerHTML = scoreTotal;
+            // }
+
+
             function summation(){
-                document.getElementById('totalScore').innerHTML = scoreTotal;
+
+                var score = document.getElementsByTagName('input');
+                var totalAddedScore = 0
+
+                for(var i = 0; i < score.length; i++ ){
+                    totalAddedScore = totalAddedScore + Number(score[i].value);
+                }
+            
+                document.getElementById('totalScore').innerHTML = totalAddedScore;
+                
+
             }
+
             function averageScore(){
                 document.getElementById('averagescore').innerHTML = average;
                 if(average >= 50){
@@ -110,10 +129,6 @@
 
 
      
-        //  engGrade();
-        //  chemGrade();
-        //  biolGrade();
-        //  frenchGrade()
          summation();
          averageScore();
 
