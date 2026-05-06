@@ -54,68 +54,41 @@
 
         function getResult(){
             
-            var mathsScore = document.getElementById('mat').value;
-            var engScore = document.getElementById('eng').value;
-            var cheScore = document.getElementById('che').value;
-            var bioScore = document.getElementById('bio').value;
-            var freScore = document.getElementById('fre').value;
-            var scoreTotal = parseInt(mathsScore) + parseInt(engScore) + parseInt(cheScore) + parseInt(bioScore) + parseInt(freScore);
-            var average =Number(scoreTotal) / 5;
+            var score = document.getElementsByTagName('input');
+            var subjectGrade =  document.getElementsByTagName('p');
 
-            function Condition(scorer, grade){
-                switch(true){
-                    case (Number(scorer) < 40): document.getElementById(grade).innerHTML = 'F';
-                    break;
-
-                    case (Number(scorer) >=40 && Number(scorer) < 45  ):document.getElementById(grade).innerHTML = 'E';
-                    break;
-
-                    case (Number(scorer) >= 45 && Number(scorer) < 50): document.getElementById(grade).innerHTML = 'D';
-                    break;
-
-                    case (Number(scorer) >= 50 &&  Number(scorer) < 60): document.getElementById(grade).innerHTML = 'C';
-                    break;
-
-                    case (Number(scorer) >= 60 && Number(scorer) < 70): document.getElementById(grade).innerHTML = 'B';
-                    break;
-
-                    case (Number(scorer) >= 70): document.getElementById(grade).innerHTML  = 'A';
-                    break;
-                }
-            }
-
-
-                Condition(engScore, 'englGrade'); 
-                Condition(mathsScore, 'matGrade');
-                Condition(cheScore, 'cheGrade');
-                Condition(bioScore, 'bioGrade');
-                Condition(freScore, 'freGrade');
+            function grade(){
+                for(var i = 0; i < score.length; i++){
+                        if(Number(score[i].value) < 40){ 
+                            subjectGrade[i].innerHTML = 'F';
+                        }
+                        else if(Number(score[i].value) >=40 && Number(score[i].value) < 45  ){
+                            subjectGrade[i].innerHTML = 'E';
+                        }
+                        else if(Number(score[i].value) >= 45 && Number(score[i].value) < 50){ 
+                            subjectGrade[i].innerHTML = 'D';
+                        }
+                        else if (Number(score[i].value) >= 50 &&  Number(score[i].value) < 60) {
+                            subjectGrade[i].innerHTML = 'C';
+                        }
+                        else if(Number(score[i].value) >= 60 && Number(score[i].value) < 70) {
+                            subjectGrade[i].innerHTML = 'B';
+                        }
+                        else{
+                            subjectGrade[i].innerHTML = 'A';
+                        }
+                    }
+             }
             
-            
-
-            
-            // function summation(){
-            //     document.getElementById('totalScore').innerHTML = scoreTotal;
-            // }
-
-
-            function summation(){
-
-                var score = document.getElementsByTagName('input');
+               function sumAndAverage(){
                 var totalAddedScore = 0
-
                 for(var i = 0; i < score.length; i++ ){
                     totalAddedScore = totalAddedScore + Number(score[i].value);
                 }
-            
                 document.getElementById('totalScore').innerHTML = totalAddedScore;
-                
-
-            }
-
-            function averageScore(){
-                document.getElementById('averagescore').innerHTML = average;
-                if(average >= 50){
+                var averg =Number(totalAddedScore)/5;
+                document.getElementById('averagescore').innerHTML = averg;
+                 if(averg >= 50){
                     document.getElementById('remarks').innerHTML = "PASSED <br> An excellent result. Keep it up!";
                     document.getElementById('failedBg').style = "background-color:green; color:white;";
                     document.getElementById('image').innerHTML = '<img src="like.png" class="img-fluid" >';
@@ -126,12 +99,9 @@
 
                 }
             }
-
-
      
-         summation();
-         averageScore();
-
+         sumAndAverage();
+         grade()
         }    
     </script>
 
